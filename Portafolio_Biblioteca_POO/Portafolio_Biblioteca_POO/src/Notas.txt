@@ -1,0 +1,12 @@
+Seguimiento de una operación desde el menuPrincipal():
+
+opcion = 3 -> Controller.procesarSeleccionPrincipal(3);
+
+Controller.procesarSeleccionPrincipal(3) -> prestarLibro(); (Invoca el método correspondiente del gestor
+correspondiente tras comunicarse tantas veces como sea necesario con la vista)
+
+isbn = "111", cedula = "1-2345-6789" -> GestorPrestamo.prestarLibro("111", "1-2345-6789");
+(Gestor busca el Libro y el Socio, aplica la regla de negocio Libro.prestar() y construye un objeto de clase Prestamo)
+
+GestorPrestamo.prestarLibro(...) -> DAOLibro.actualizarDisponibilidad(...) y DAOPrestamo.insertarPrestamo(...);
+(DAO recibe los datos y ejecuta enunciados de MySQL sobre la BD)
